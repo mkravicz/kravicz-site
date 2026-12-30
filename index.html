@@ -194,7 +194,7 @@ const page=(t,id)=>{const p=t[id];const lab=id==='research';const pic=lab?`<canv
 return `<section class="two page${lab?' lab':''}"><div class="pic"><figure>${pic}</figure></div><div><h1>${p.h}</h1><p>${p.s}</p><div class="dot"></div><p class="lead">${p.lead}</p>${p.lang?`<h2 class="k" style="margin-top:0">${p.lang}</h2>`:''}${rows(p.rows)}${p.life?`<h2 class="k">${p.life}</h2>${p.rows2===undefined?reel(p):rows(p.rows2)}`:''}${p.zt?zh(p):''}${p.letter?`<h2 class="k">${p.letterT}</h2>${p.letter.map(x=>`<p class="lead" style="padding:0 0 14px">${x}</p>`).join('')}<h2 class="k">${p.qT}</h2>${p.q.map(x=>`<div class="dot"></div><p class="lead" style="padding:14px 0">${x}</p>`).join('')}<div class="dot"></div>`:''}</div></section>`};
 const links={LinkedIn:['https://www.linkedin.com/in/kravicz/','in/kravicz'],ORCID:['https://orcid.org/0000-0002-0341-2516','0000-0002-0341-2516'],'Google Scholar':['https://scholar.google.com/citations?user=y0dtARcAAAAJ&hl=fr','Marcelo Kravicz'],ResearchGate:['https://www.researchgate.net/profile/Marcelo-Kravicz','Marcelo Kravicz']};
 const ext=n=>`<a href="${links[n][0]}" target="_blank" rel="noopener">${links[n][1]} ↗</a>`;
-const mail='<a href="mailto:kravicz.m@gmail.com">kravicz.m@gmail.com</a>';
+const mail='<a href="mailto:marcelo@kravicz.fr">marcelo@kravicz.fr</a>';
 /* lipossomo minimalista: duas camadas de lipídios, um corte na frente e a carga dentro */
 const fib=(n,r)=>Array.from({length:n},(_,i)=>{const y=1-2*(i+.5)/n,q=Math.sqrt(1-y*y),a=i*2.39996;return [Math.cos(a)*q*r,y*r,Math.sin(a)*q*r]});
 const outer=fib(620,1),inner=fib(430,.8),cargo=fib(16,1).map((p,i)=>p.map(v=>v*(.16+(i%5)*.075)));
