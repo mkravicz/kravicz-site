@@ -20,6 +20,8 @@
 .pc{font:inherit;border:0;background:none;padding:0;text-align:left;color:var(--w);cursor:pointer}.col .av{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:var(--c);color:var(--g);font-size:40px}.pc:hover .av{outline:2px solid #DB504A}.pc b{display:block;font-weight:500;margin-top:10px}.pc small{font-size:14px;color:var(--g)}
 .col dialog{border:0;border-radius:18px;padding:28px;width:min(520px,92vw);background:var(--k);color:var(--w)}.col dialog::backdrop{background:#0008}.col dialog .av{width:110px}.col dialog h2{font-weight:500;margin:14px 0 0}.col dialog a{margin-right:18px;text-decoration:underline}
 .tg{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.tg i{font-style:normal;font-size:13px;color:#C5283D;border:1px solid #DB504A55;border-radius:99px;padding:2px 10px}
+.rmail{font-size:clamp(22px,3vw,30px);margin:0 0 18px}.rlinks{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-start}
+.rlinks a,.rlinks summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px;list-style:none}.rlinks summary::-webkit-details-marker{display:none}.rlinks .qr{display:block;width:150px;height:auto;margin-top:12px}.rc{margin:28px 0 8px}
 </style>
 <style>
 :root{color-scheme:dark;--k:#000;--g:#888;--w:#fff;--l:#4FD1C5;--c:#202020;--b:#0206E0;--a:#4FD1C5}
@@ -329,11 +331,9 @@ $('#cta').textContent=t.contact;
 $$('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
 $('#main').innerHTML=col?colPage():h==='home'?home(t):page(t,h);if(col)colMount();
 /*contador-horizon*/if(h==='horizon')$('#main .lead').insertAdjacentHTML('afterend',`<div class="cdw"><div id="prew"><p class="m">${t.cl}</p><p id="pre" role="timer" aria-live="off"></p></div><div><p class="m">${t.cd} · 08.08.2035</p><p id="cd" role="timer" aria-live="off"></p></div></div>`);
-$('#rodape').innerHTML=`<div class="dot"></div><div class="two"><div class="fb"><i></i></div><div><p class="lead" style="padding:24px 0 20px">${t.invite}<br><span lang="zh-CN">你好！欢迎交流</span></p><div class="fr c"><span class="m">${t.contact}</span><span class="big">${mail}</span></div><div class="dot"></div>
-<div class="fr links">${nets.map(n=>`<div>${n}<br><span class="m">${ext(n)}</span></div>`).join('')}</div><div class="dot"></div>
-<div class="wc"><img class="qr" src="fotos/wechat-qr.png" width="664" height="664" alt="WeChat QR code, Marcelo Kravicz"><p>Marcelo Kravicz<br>WeChat · 微信<br><span class="m">${t.wc}</span></p></div><div class="dot"></div>
-<div class="fr" id="clk">${t.cities.map(c=>`<div><p class="m">${c}</p><span></span></div>`).join('')}</div><div class="dot"></div>
-<div class="fr"><div><p class="m">${t.pages}</p><ul>${ids.map(i=>`<li><a href="#${i}">${t.nav[i]}</a></li>`).join('')}</ul></div><div class="m">©2026 Marcelo Kravicz</div></div></div></div>`;
+$('#rodape').innerHTML=`<div class="dot"></div><p class="lead" style="padding:28px 0 18px">${t.invite}<br><span lang="zh-CN">欢迎交流</span></p>
+<p class="rmail">${mail}</p><div class="rlinks">${nets.map(n=>`<a href="${(ext(n).match(/href="([^"]*)"/)||[])[1]}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}<details><summary>WeChat · 微信</summary><img class="qr" src="fotos/wechat-qr.png" width="664" height="664" alt="WeChat QR code"></details></div>
+<p class="m rc">©2026</p>`;
 tick();shut();if(calm){paint(0);paintH(0);paintS(0)}if(toFoot)$('#rodape').scrollIntoView()};
 addEventListener('hashchange',()=>{draw();if(location.hash!=='#contact'){scrollTo(0,0);$('#main').focus({preventScroll:true})}});
 $('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.hubLang=lang}catch{}const y=scrollY;draw();scrollTo(0,y)});
